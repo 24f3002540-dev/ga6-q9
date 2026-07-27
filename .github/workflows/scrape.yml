@@ -1,0 +1,27 @@
+name: Sum Seeds 77 to 86
+
+on:
+  workflow_dispatch:
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Playwright
+        run: |
+          npm install playwright
+          npx playwright install --with-deps chromium
+
+      - name: Sum Seed 77 to Seed 86 tables
+        env:
+          SEED_URLS: ${{ secrets.SEED_URLS }}
+        run: node scripts/scrape.mjs
